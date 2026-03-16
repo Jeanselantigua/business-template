@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[Bakery Name] — Handcrafted Pastries</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ========== NAVIGATION ========== -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="/" class="logo">[Bakery Name]</a>
+      <nav class="nav-links">
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="cart-btn" id="cartBtn" aria-label="Open cart">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#menu" onclick="closeMobileNav()">Menu</a>
+      <a href="#about" onclick="closeMobileNav()">About</a>
+      <a href="#contact" onclick="closeMobileNav()">Contact</a>
+    </div>
+  </header>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Baked fresh daily</p>
+      <h1>Handcrafted with <em>love</em></h1>
+      <p class="hero-sub">Every pastry tells a story — from our kitchen to your table.</p>
+      <a href="#menu" class="btn-primary">Explore the Menu</a>
+    </div>
+    <div class="hero-image">
+      <div class="hero-image-placeholder">
+        <span>📷 Hero image goes here</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== MENU ========== -->
+  <section class="menu-section" id="menu">
+    <div class="container">
+      <div class="section-header">
+        <h2>Our Menu</h2>
+        <p class="section-sub">Made from scratch every morning</p>
+      </div>
+      <div class="category-tabs" id="categoryTabs">
+        <button class="tab active" data-category="all">All</button>
+        <button class="tab" data-category="croissants">Croissants</button>
+        <button class="tab" data-category="cakes">Cakes</button>
+        <button class="tab" data-category="cookies">Cookies</button>
+        <button class="tab" data-category="seasonal">Seasonal</button>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+  </section>
+
+  <!-- ========== ABOUT ========== -->
+  <section class="about-section" id="about">
+    <div class="container about-grid">
+      <div class="about-image-wrap">
+        <div class="about-image-placeholder">
+          <span>📷 Baker / shop photo</span>
+        </div>
+      </div>
+      <div class="about-text">
+        <p class="section-eyebrow">Our Story</p>
+        <h2>A passion for <em>real</em> baking</h2>
+        <p>This is where your story goes. Tell customers who you are, what makes your bakery special, and why you love what you do.</p>
+        <p>You can describe where you source your ingredients, a family recipe that started it all, or the neighborhood that inspired you.</p>
+        <a href="#contact" class="btn-secondary">Get in Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT ========== -->
+  <section class="contact-section" id="contact">
+    <div class="container contact-grid">
+      <div class="contact-info">
+        <p class="section-eyebrow">Find Us</p>
+        <h2>Come visit</h2>
+        <ul class="contact-list">
+          <li><strong>Address</strong><span>123 Bakery Lane, Your City, ST 00000</span></li>
+          <li><strong>Phone</strong><span><a href="tel:+10000000000">(000) 000-0000</a></span></li>
+          <li><strong>Email</strong><span><a href="mailto:hello@yourbakery.com">hello@yourbakery.com</a></span></li>
+          <li><strong>Hours</strong><span>Mon – Sat: 7am – 6pm<br>Sunday: 8am – 3pm</span></li>
+        </ul>
+      </div>
+      <div class="contact-form-wrap">
+        <h3>Send us a message</h3>
+        <form class="contact-form" id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cname">Name</label>
+              <input type="text" id="cname" name="name" placeholder="Your name" required />
+            </div>
+            <div class="form-group">
+              <label for="cemail">Email</label>
+              <input type="email" id="cemail" name="email" placeholder="your@email.com" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="cmessage">Message</label>
+            <textarea id="cmessage" name="message" placeholder="Custom orders, questions, or just say hello!" rows="5" required></textarea>
+          </div>
+          <button type="submit" class="btn-primary">Send Message</button>
+          <p class="form-success" id="formSuccess">Thanks! We'll be in touch soon.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-logo">[Bakery Name]</p>
+      <p class="footer-tagline">Baked fresh, served with love.</p>
+      <div class="footer-links">
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <p class="footer-copy">&copy; <span id="year"></span> [Bakery Name]. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ========== CART DRAWER ========== -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>Your Order</h3>
+      <button class="cart-close" id="cartClose" aria-label="Close cart">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <p class="cart-empty">Your cart is empty.</p>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none;">
+      <div class="cart-total">
+        <span>Total</span>
+        <strong id="cartTotal">$0.00</strong>
+      </div>
+      <button class="btn-primary full-width" id="checkoutBtn">Place Order</button>
+    </div>
+  </aside>
+
+  <!-- ========== CHECKOUT MODAL ========== -->
+  <div class="modal-overlay" id="modalOverlay"></div>
+  <div class="modal" id="checkoutModal">
+    <div class="modal-header">
+      <h3>Your Details</h3>
+      <button class="modal-close" id="modalClose">&times;</button>
+    </div>
+    <form id="checkoutForm" novalidate>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="o-name">Name *</label>
+          <input type="text" id="o-name" name="name" required placeholder="Full name" />
+        </div>
+        <div class="form-group">
+          <label for="o-phone">Phone *</label>
+          <input type="tel" id="o-phone" name="phone" required placeholder="(000) 000-0000" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="o-email">Email *</label>
+        <input type="email" id="o-email" name="email" required placeholder="your@email.com" />
+      </div>
+      <div class="form-group">
+        <label for="o-pickup">Pickup Date *</label>
+        <input type="date" id="o-pickup" name="pickup_date" required />
+      </div>
+      <div class="form-group">
+        <label for="o-notes">Notes / Special Requests</label>
+        <textarea id="o-notes" name="notes" rows="3" placeholder="Allergies, custom inscriptions, etc."></textarea>
+      </div>
+
+      <div class="payment-options">
+        <p class="payment-label">How would you like to pay?</p>
+        <label class="pay-option">
+          <input type="radio" name="payMethod" value="stripe" checked />
+          <span class="pay-box">
+            <span class="pay-title">💳 Pay Online</span>
+            <span class="pay-desc">Secure payment via Stripe</span>
+          </span>
+        </label>
+        <label class="pay-option">
+          <input type="radio" name="payMethod" value="pickup" />
+          <span class="pay-box">
+            <span class="pay-title">💵 Pay on Pickup</span>
+            <span class="pay-desc">Cash or card at the counter</span>
+          </span>
+        </label>
+      </div>
+
+      <div class="modal-total">
+        <span>Order Total</span>
+        <strong id="modalTotal">$0.00</strong>
+      </div>
+
+      <button type="submit" class="btn-primary full-width" id="submitOrderBtn">Confirm Order</button>
+      <p class="modal-error" id="modalError"></p>
+    </form>
+  </div>
+
+  <script src="/js/products-data.js"></script>
+  <script src="/js/cart.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
